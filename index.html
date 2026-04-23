@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The Witcher Bot - Hacker Edition. Advanced AI Chart Analysis for Binary Options (S&R, Supply/Demand)." />
+    <title>Power Bot IA — Binary Options Engine</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="wrap">
+        <div class="header">
+            <div class="brand">
+                <div class="logo" aria-hidden="true" title="The Witcher Bot">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 19V10" stroke="#00ff00" stroke-width="2" stroke-linecap="square"/>
+                        <path d="M10 19V5" stroke="#00ff00" stroke-width="2" stroke-linecap="square"/>
+                        <path d="M16 19V13" stroke="#00ff00" stroke-width="2" stroke-linecap="square"/>
+                        <path d="M22 19H2" stroke="#00aa00" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                </div>
+                <div class="title">
+                    <h1><span class="goldText">POWER BOT</span> IA</h1>
+                    <p>AI Engine • Supply & Demand • S&R</p>
+                </div>
+            </div>
+            <div class="badge">
+                <span class="dot"></span>
+                <span style="font-size:13px; color:#00ff00; font-family:'Share Tech Mono';">SYSTEM: ONLINE</span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Left Panel -->
+            <div class="card">
+                <div class="uploader">
+                    <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                    
+                    <div id="drop" class="drop" role="button" tabindex="0">
+                        <div class="dropInner">
+                            <div class="uploadIcon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 16V4" stroke="#00ff00" stroke-width="2" stroke-linecap="square"/>
+                                    <path d="M7 9l5-5 5 5" stroke="#00ff00" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                                    <path d="M20 16.5a4.5 4.5 0 0 0-3.6-4.4" stroke="rgba(0,255,0,0.5)" stroke-width="2" stroke-linecap="square"/>
+                                    <path d="M4 16.5a4.5 4.5 0 0 1 3.6-4.4" stroke="rgba(0,255,0,0.5)" stroke-width="2" stroke-linecap="square"/>
+                                    <path d="M6 20h12" stroke="#00cc00" stroke-width="2" stroke-linecap="square"/>
+                                </svg>
+                            </div>
+                            <h2>[ INITIATE SCAN ]</h2>
+                            <p>ارفع سكرين شوت قبل إغلاق الشمعة الحالية لتحليل الشمعة القادمة.<br/>(PNG/JPG/WEBP)</p>
+                            <span class="ready"><span class="dot" style="margin-right: 5px; width:8px;height:8px;"></span> connected</span>
+                        </div>
+                    </div>
+
+                    <div id="previewWrap" class="previewWrap">
+                        <div class="scan-line" id="scanLine"></div>
+                        <button id="removeBtn" class="removeBtn" title="حذف وإلغاء">X</button>
+                        <div id="roiTag" class="roiTag">ROI: S&R + Supply/Demand Target</div>
+                        <img id="preview" alt="Chart Preview" />
+                        
+                        <div id="overlay" class="overlay">
+                            <div class="glitch-text">جاري تحليل البيانات...</div>
+                            <div style="color:#00ff00; font-family:'Share Tech Mono'; margin-top:10px;">فك تشفير سلوك الشموع</div>
+                        </div>
+                    </div>
+
+                    <div id="warn" class="warn">
+                        <h3>[ ERROR DETECTED ]</h3>
+                        <p id="warnMsg">تعذر استخراج بيانات حقيقية. الصورة لا تبدو شارت شموع واضح.</p>
+                    </div>
+
+                    <div id="result" class="result">
+                        <div class="bar">
+                            <div id="barFill"></div>
+                        </div>
+
+                        <div class="execution-block" id="execBlock" style="display:none;">
+                            <h3>كتلة التنفيذ (Execution)</h3>
+                            <ul class="exec-details">
+                                <li id="execParams">وقت الدخول: الشمعة القادمة | مدة الصفقة: شمعة واحدة | الاتجاه: --</li>
+                            </ul>
+                            
+                            <div id="signalBlob" class="signal-blob"></div>
+
+                            <div class="summary-section">
+                                <h4>1. ملخص التحليل</h4>
+                                <p id="summaryText">...</p>
+                            </div>
+
+                            <div class="params-section">
+                                <h4>2. المعايير الأساسية</h4>
+                                <ul class="core-params">
+                                    <li id="paramConf">قوة الإشارة: --%</li>
+                                    <li id="paramZakham">قوة الجسم / التسارع: --</li>
+                                    <li id="paramDaght">رفض الذيول: --</li>
+                                    <li id="paramTathabdub">مناطق العرض / الطلب: --</li>
+                                    <li id="paramTadaffuq">قوة الاتجاه: --</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                            <div style="color:rgba(0,255,0,.55); font-family:'Share Tech Mono'; font-size:12px">
+                                التدمير الذاتي بعد <b id="secLeft">11</b> ثانية
+                            </div>
+                            <div style="color:#00ff00; font-size:12px; font-family:'Share Tech Mono';">
+                                التوقعات للشمعة القادمة فقط
+                            </div>
+                        </div>
+                    </div>
+
+                    <canvas id="cv" style="display:none"></canvas>
+                    <canvas id="tmp" style="display:none"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="card">
+                <div class="side">
+                    <div class="mini">
+                        <h3>[ NO SIGNAL ] بروتوكول</h3>
+                        <p>
+                            إذا كانت قوة الإشارة المتوقعة أقل من 54%، سيعطي النظام "NO SIGNAL" لتجنب المخاطرة. مع دمج فلتر الفوليوم (VSA)، نضمن أن الصفقات حتى بنسبة 54% مدعومة بسيولة حقيقية.
+                        </p>
+                    </div>
+
+                    <div class="mini">
+                        <h3>مجلس إدارة الذكاء الاصطناعي (5-Minds Cluster)</h3>
+                        <p>
+                            • عقل Price Action: يحلل الأنماط اليابانية والرفض السعري.<br/>
+                            • عقل Structure: يراقب هياكل السوق (SMC) ومناطق الانفجار.<br/>
+                            • عقل Momentum: يقيس قوة التسارع والتدفق المالي.<br/>
+                            • عقل VSA: يكشف مصائد السيولة والمجهود مقابل النتيجة.<br/>
+                            • عقل Volatility: يتحسس حالات الانهاك السعري والارتداد.
+                        </p>
+                    </div>
+
+                    <div class="mini">
+                        <h3>تعليمات التشغيل الاحترافية</h3>
+                        <p>
+                            1. التقط السكرين شوت <b>قبل إغلاق الشمعة الحالية بـ 10-15 ثانية</b>.<br/>
+                            2. ارفع الصورة هنا ليقوم الذكاء الاصطناعي بقراءة السلوك الحي.<br/>
+                            3. الإشارة المعطاة هي للـ <b>الشمعة القادمة</b> مباشرة بنظام الدقيقة الواحدة.
+                        </p>
+                    </div>
+
+                    <div class="footer">أدوات شعيب - تحليل احترافي لسوق الفوركس | جميع الحقوق محفوظة 2026 ©</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
